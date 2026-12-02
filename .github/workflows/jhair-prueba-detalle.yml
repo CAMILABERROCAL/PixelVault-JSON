@@ -12,6 +12,8 @@ on:
   pull_request:
     branches:
       - main
+      - dev
+      - entrega/colegio-cerca
     paths:
       - 'web/js/app.js'
       - 'web/datos/**'
