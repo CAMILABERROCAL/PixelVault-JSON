@@ -77,3 +77,37 @@ Se comprobó que la página mostraba las tarjetas de colegios y las opciones de 
 ![Terminal de Docker](evidencias-docker/02-docker-funcionando.png.png)
 
 Para desplegar esta misma web en Kubernetes, sigue el [borrador de entrega](../README.md).
+
+## Validación final del Dockerfile
+
+Se realizó la construcción de la imagen Docker desde cero, utilizando Nginx para servir el contenido de la carpeta web/.
+
+### Construcción de la imagen
+
+```bash
+docker build --no-cache -f Dockerfile.web -t colegio-cerca:latest .
+```
+
+![Construcción exitosa](evidencias-docker-final/01-construccion-imagen.png)
+
+### Ejecución del contenedor
+
+```bash
+docker run -d --name colegio-cerca-final -p 8082:80 colegio-cerca:latest
+```
+
+![Contenedor activo](evidencias-docker-final/02-contenedor-activo.png)
+
+### Verificación de la página web
+
+Se comprobó el funcionamiento de ColegioCerca en http://localhost:8082, visualizando correctamente los logos y el catálogo de colegios.
+
+![Página funcionando](evidencias-docker-final/03-pagina-funcionando.png)
+
+### Configuración final
+
+- Imagen: colegio-cerca:latest
+- Servidor web: Nginx
+- Puerto interno: 80
+- Puerto externo: 8082
+- Resultado: construcción y ejecución exitosas.
