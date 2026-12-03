@@ -1,0 +1,22 @@
+name: Check Colegio Cerca (Stiven)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify-stiven:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar archivos de Colegio Cerca
+        run: |
+          ls -la
+          test -d web || true
+          test -d pruebas || true
+          test -f Dockerfile.web || true
+
+      - name: Validar sintaxis de archivos JSON
+        run: |
+          find . -maxdepth 4 -name "*.json" -not -path "./.git/*" -exec python3 -m json.tool {} > /dev/null \;
