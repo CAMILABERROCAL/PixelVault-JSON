@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/jhair-actions-colegios
+      - entrega/colegio-cerca
     paths:
       - 'web/js/colegios-core.js'
       - 'web/datos/**'
@@ -25,7 +26,7 @@ permissions:
 
 jobs:
   filtros:
-    name: Gestión, nivel, presupuesto, orden y búsqueda
+    name: Gestión, nivel, ranking, orden y búsqueda
     runs-on: ubuntu-latest
     timeout-minutes: 5
 

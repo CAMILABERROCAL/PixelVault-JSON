@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/jhair-actions-colegios
+      - entrega/colegio-cerca
     paths:
       - 'web/index.html'
       - 'web/js/app.js'

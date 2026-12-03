@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/jhair-actions-colegios
+      - entrega/colegio-cerca
     paths:
       - 'web/datos/**'
       - '.github/workflows/jhair-validar-catalogo.yml'

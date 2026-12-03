@@ -6,7 +6,7 @@ const catalogo = JSON.parse(fs.readFileSync('web/datos/colegios.json', 'utf8')).
 const html = fs.readFileSync('web/index.html', 'utf8');
 const app = fs.readFileSync('web/js/app.js', 'utf8');
 
-const CAMPOS_FICHA = ['id', 'nombre', 'sede', 'gestion', 'niveles', 'direccion', 'descripcion', 'pension', 'matricula', 'cuotaIngreso', 'fuentes'];
+const CAMPOS_FICHA = ['id', 'nombre', 'sede', 'gestion', 'niveles', 'direccion', 'descripcion', 'telefono', 'googleMapsUrl', 'fuentes'];
 
 test('cada ficha tiene los campos que muestra el detalle', () => {
     for (const c of catalogo) {
@@ -16,10 +16,13 @@ test('cada ficha tiene los campos que muestra el detalle', () => {
     }
 });
 
-test('importes desconocidos se muestran como "Consultar", no como cero', () => {
-    assert.match(app, /: 'Consultar';/);
-    assert.ok(catalogo.some(c => c.pension === null), 'debe haber al menos un importe por consultar');
-    assert.ok(!/ColegiosCore\.importe\(value\)[^;]*\?[^;]*: 0/.test(app));
+test('la ficha tiene una ubicación en Maps y admite teléfonos pendientes', () => {
+    for (const c of catalogo) {
+        const url = new URL(c.googleMapsUrl);
+        assert.equal(url.origin, 'https://www.google.com');
+        assert.ok(url.pathname.startsWith('/maps/') && url.searchParams.get('query'));
+        if (c.telefono !== null) assert.match(c.telefono, /^[0-9 +()-]+$/);
+    }
 });
 
 test('la ficha de detalle no ofrece enlaces pendientes como clicables', () => {

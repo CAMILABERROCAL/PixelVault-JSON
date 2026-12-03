@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const { seleccionar } = require('../web/js/colegios-core.js');
 
 const catalogo = JSON.parse(fs.readFileSync('web/datos/colegios.json', 'utf8')).colegios;
-const base = { texto: '', gestion: '', nivel: '', min: null, max: null, incluirDesconocidos: true, orden: 'nombre' };
+const base = { texto: '', gestion: '', nivel: '', orden: 'nombre' };
 const elegir = f => seleccionar(catalogo, { ...base, ...f });
 
 test('filtro por gestión devuelve solo ese tipo', () => {
@@ -29,22 +29,19 @@ test('búsqueda sin coincidencias devuelve lista vacía sin lanzar error', () =>
     assert.equal(elegir({ texto: 'zzzz-no-existe' }).length, 0);
 });
 
-test('presupuesto excluye privados con pensión mayor al máximo', () => {
-    const r = elegir({ gestion: 'privado', max: 1, incluirDesconocidos: false });
-    assert.ok(r.every(c => c.pension === null || c.pension <= 1));
+test('nivel inicial devuelve exactamente las fichas que lo ofrecen', () => {
+    assert.deepEqual(elegir({ nivel: 'inicial' }).map(c => c.id).sort(),
+        catalogo.filter(c => c.niveles.includes('inicial')).map(c => c.id).sort());
 });
 
-test('incluir precios por consultar agrega privados sin pensión publicada', () => {
-    const sin = elegir({ gestion: 'privado', max: 300, incluirDesconocidos: false }).length;
-    const con = elegir({ gestion: 'privado', max: 300, incluirDesconocidos: true }).length;
-    assert.ok(con >= sin);
+test('ranking conserva todo el catálogo al indicar criterios', () => {
+    assert.equal(elegir({ gestion: 'privado', nivel: 'primaria', orden: 'ranking' }).length, catalogo.length);
 });
 
-test('orden por precio pone públicos primero y desconocidos al final', () => {
-    const r = elegir({ orden: 'precio' });
-    const primerPrivadoConocido = r.findIndex(c => c.gestion === 'privado' && c.pension !== null);
-    const ultimoDesconocido = r.map(c => c.gestion === 'privado' && c.pension === null).lastIndexOf(true);
-    if (primerPrivadoConocido >= 0 && ultimoDesconocido >= 0) assert.ok(ultimoDesconocido > primerPrivadoConocido);
+test('ranking ordena de mayor a menor coincidencia', () => {
+    const puntajes = elegir({ gestion: 'publico', nivel: 'primaria', orden: 'ranking' }).map(c => c.coincidencia.aciertos);
+    assert.ok(new Set(puntajes).size > 1);
+    assert.deepEqual(puntajes, [...puntajes].sort((a, b) => b - a));
 });
 
 test('ranking: cada resultado trae aciertos y total de criterios', () => {
