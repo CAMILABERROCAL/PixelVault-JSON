@@ -1,0 +1,43 @@
+name: Jhair - Logos y enlaces del catálogo
+
+on:
+  push:
+    branches:
+      - feature/jhair-actions-colegios
+      - entrega/colegio-cerca
+    paths:
+      - 'web/img/**'
+      - 'web/datos/**'
+      - 'pruebas/imagenes-colegios.test.cjs'
+      - '.github/workflows/jhair-imagenes-catalogo.yml'
+  pull_request:
+    branches:
+      - main
+      - dev
+      - entrega/colegio-cerca
+    paths:
+      - 'web/img/**'
+      - 'web/datos/**'
+      - 'pruebas/imagenes-colegios.test.cjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  imagenes:
+    name: Cada colegio tiene su logo y enlaces HTTPS
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Ejecutar pruebas de logos y enlaces
+        run: node --test pruebas/imagenes-colegios.test.cjs
