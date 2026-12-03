@@ -14,10 +14,10 @@ La rama de presentación es `entrega/colegio-cerca`. Se preparó sobre `feature/
 
 ## GitHub Actions
 
-Los seis workflows con prefijo Jhair verifican sintaxis JavaScript, estructura HTML, catálogo, filtros, fichas y respuesta HTTP. En la pestaña Actions elige la ejecución de la rama de entrega y abre los pasos del trabajo para mostrar el resultado. Con Node.js también se puede repetir la suite desde la raíz.
+Los nueve workflows con prefijo Jhair verifican sintaxis JavaScript, estructura HTML, catálogo, filtros, fichas, logos y enlaces, respuesta HTTP, la imagen Docker del sitio y una suite completa que reúne todas las pruebas. En la pestaña Actions elige la ejecución de la rama de entrega y abre los pasos del trabajo para mostrar el resultado. Con Node.js también se puede repetir la suite desde la raíz.
 
 ```powershell
-node --test pruebas/colegios.test.cjs pruebas/detalle-colegios.test.cjs pruebas/estructura-html-colegios.test.cjs pruebas/filtros-colegios.test.cjs
+node --test pruebas/colegios.test.cjs pruebas/detalle-colegios.test.cjs pruebas/estructura-html-colegios.test.cjs pruebas/filtros-colegios.test.cjs pruebas/imagenes-colegios.test.cjs
 ```
 
 ## Docker

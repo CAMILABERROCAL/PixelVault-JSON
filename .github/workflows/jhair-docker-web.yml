@@ -1,0 +1,64 @@
+name: Jhair - Imagen Docker del sitio de colegios
+
+on:
+  push:
+    branches:
+      - feature/jhair-actions-colegios
+      - entrega/colegio-cerca
+    paths:
+      - 'Dockerfile.web'
+      - 'web/**'
+      - '.dockerignore'
+      - '.github/workflows/jhair-docker-web.yml'
+  pull_request:
+    branches:
+      - main
+      - dev
+      - entrega/colegio-cerca
+    paths:
+      - 'Dockerfile.web'
+      - 'web/**'
+      - '.dockerignore'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-web:
+    name: Construir Dockerfile.web y abrir el sitio en el puerto 8082
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir la imagen desde cero
+        run: docker build --no-cache -f Dockerfile.web -t colegio-cerca:ci .
+
+      - name: Iniciar el contenedor (8082 externo, 80 interno)
+        run: docker run -d --name colegio-cerca-ci -p 8082:80 colegio-cerca:ci
+
+      - name: Comprobar página, catálogo y logos
+        run: |
+          for i in {1..15}; do
+            if curl --fail --silent http://localhost:8082/ | grep -q "Colegio" \
+              && curl --fail --silent http://localhost:8082/datos/colegios.json | grep -q '"colegios"' \
+              && curl --fail --silent --head http://localhost:8082/img/pamer-ves.png > /dev/null; then
+              echo "Nginx sirve el sitio, el catálogo y los logos"
+              exit 0
+            fi
+            echo "Esperando al contenedor... intento $i"
+            sleep 2
+          done
+          echo "ERROR: el contenedor no respondió"
+          exit 1
+
+      - name: Mostrar logs si falla
+        if: failure()
+        run: docker logs colegio-cerca-ci
+
+      - name: Detener el contenedor
+        if: always()
+        run: docker rm -f colegio-cerca-ci

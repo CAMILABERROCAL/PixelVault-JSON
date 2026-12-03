@@ -13,6 +13,8 @@ on:
   pull_request:
     branches:
       - main
+      - dev
+      - entrega/colegio-cerca
     paths:
       - 'web/index.html'
       - 'web/js/app.js'
