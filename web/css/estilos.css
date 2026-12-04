@@ -109,8 +109,15 @@
 
   /* Botones y filtros más vivos */
   .primary, .secondary, .detail-button { transition: background .2s, color .2s, border-color .2s, transform .15s; }
-}
+  .primary:active, .secondary:active, .detail-button:active { transform: scale(.97); }
+  .quick-filters button { transition: background .2s, color .2s, border-color .2s; }
+  .school-image { transition: transform .3s ease; }
+  .card:hover .school-image { transform: scale(1.04); }
 
+  /* Ventanas de ficha y explicación */
+  dialog[open] { animation: abrir .25s ease; }
+  dialog[open]::backdrop { animation: velo .25s ease; }
+}
 
 /* Textos más legibles y señales de confianza */
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
