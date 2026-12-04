@@ -34,14 +34,6 @@ function mapaColegio(c) {
     if (!src) return '';
     return `<h3>Ubicación</h3><div class="mapa"><iframe src="${escapeHTML(src)}" title="Mapa con la ubicación de ${escapeHTML(c.nombre)}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div><p class="source-note">Ubicación referencial: confirma la dirección con el colegio antes de visitarlo.</p>`;
 }
-
-function accionesColegio(c) {
-    const ruta = ColegiosCore.rutaMapa(c.googleMapsUrl);
-    const visible = ColegiosCore.telefonoVisible(c.telefono);
-    const acciones = (ruta ? `<a href="${escapeHTML(ruta)}" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a ${escapeHTML(c.nombre)}">Cómo llegar ↗</a>` : '')
-        + (visible ? `<a href="tel:${c.telefono}" aria-label="Llamar a ${escapeHTML(c.nombre)}: ${visible}">Llamar</a>` : '');
-    return acciones ? `<div class="card-actions">${acciones}</div>` : '';
-}
 function filtros() {return {texto:$('#search').value,gestion:$('#gestion').value,nivel:$('#nivel').value,orden:$('#sort').value};}
 function tarjetaColegio(c, orden) {
   const publico = c.gestion === 'publico';
@@ -55,7 +47,6 @@ function tarjetaColegio(c, orden) {
       ${coincidencia}<h3>${escapeHTML(c.nombre)}</h3>
       <p class="address">${direccionColegio(c)}</p>
       <div class="tags">${niveles.map(n => `<span class="tag">${escapeHTML(n)}</span>`).join('')}</div>
-      ${accionesColegio(c)}
       <button type="button" class="detail-button" data-detail="${escapeHTML(c.id)}" aria-label="Ver ficha de ${escapeHTML(c.nombre)}">Ver ficha del colegio</button>
     </div>
   </article>`;

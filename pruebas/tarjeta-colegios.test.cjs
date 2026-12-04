@@ -35,8 +35,8 @@ test('rutaMapa devuelve vacío si el enlace no es válido o no es HTTPS', () => 
     }
 });
 
-test('la tarjeta incluye las acciones y el botón de filtros móvil existe', () => {
-    assert.ok(app.includes('${accionesColegio(c)}'));
+test('la tarjeta solo ofrece ver la ficha y el botón de filtros móvil existe', () => {
+    assert.ok(!app.includes('accionesColegio'));
     assert.ok(html.includes('id="toggleFilters"'));
     assert.match(html, /Villa El Salvador\. <br>/);
 });

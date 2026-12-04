@@ -27,10 +27,9 @@ async function paso(nombre, fn) {
         await paso(`se muestran los ${total} colegios`, async () => {
             assert.equal(await page.locator('.card').count(), total);
         });
-        await paso('cada tarjeta tiene su logo, botón de detalle y "Cómo llegar"', async () => {
+        await paso('cada tarjeta tiene su logo y botón de detalle', async () => {
             assert.equal(await page.locator('.card .school-image').count(), total);
             assert.equal(await page.locator('.card .detail-button').count(), total);
-            assert.equal(await page.locator('.card-actions a:has-text("Cómo llegar")').count(), total);
         });
         await paso('el filtro Públicos y Privados cuenta bien', async () => {
             await page.click('[data-quick="publico"]');
