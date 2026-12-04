@@ -70,15 +70,6 @@
 
 /* Mejoras de diseño: logos con aire, acciones en la tarjeta y filtros plegables en móvil */
 .card-top { padding: 1rem 1.25rem; background: #fbfcfa; }
-.card-actions { display: flex; gap: .5rem; margin-bottom: .75rem; }
-.card-actions a {
-  position: relative; z-index: 2; flex: 1;
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 40px; padding: 0 .6rem;
-  border: 1px solid var(--line); border-radius: 8px; background: #fff;
-  color: var(--accent); font-size: .8125rem; font-weight: 600; text-decoration: none;
-}
-.card-actions a:hover { background: var(--tint); border-color: var(--accent); }
 .filters-toggle { display: none; }
 @media (max-width: 700px) {
   .filter-heading { flex-wrap: wrap; }
@@ -117,15 +108,7 @@
   .card:nth-child(3n+3) { animation-delay: .14s; }
 
   /* Botones y filtros más vivos */
-  .primary, .secondary, .detail-button, .card-actions a { transition: background .2s, color .2s, border-color .2s, transform .15s; }
-  .primary:active, .secondary:active, .detail-button:active { transform: scale(.97); }
-  .quick-filters button { transition: background .2s, color .2s, border-color .2s; }
-  .school-image { transition: transform .3s ease; }
-  .card:hover .school-image { transform: scale(1.04); }
-
-  /* Ventanas de ficha y explicación */
-  dialog[open] { animation: abrir .25s ease; }
-  dialog[open]::backdrop { animation: velo .25s ease; }
+  .primary, .secondary, .detail-button { transition: background .2s, color .2s, border-color .2s, transform .15s; }
 }
 
 
