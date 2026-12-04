@@ -60,6 +60,21 @@ async function paso(nombre, fn) {
             await page.click('#closeDetail');
             assert.equal(await page.evaluate(() => document.querySelector('#detail').open), false);
         });
+        await paso('las diez fichas muestran sus propios contactos y no ofrecen llamadas ni fecha de catálogo', async () => {
+            for (const c of colegios) {
+                const abrir = page.locator(`[data-detail="${c.id}"]`);
+                await abrir.click();
+                const ficha = page.locator('#detail');
+                assert.equal(await ficha.locator('h2').innerText(), c.nombre);
+                assert.equal(await ficha.locator('.pf-number').count(), c.telefono ? 1 : 0);
+                if (c.telefono) assert.equal((await ficha.locator('.pf-number').innerText()).replace(/\D/g,''), c.telefono);
+                assert.equal(await ficha.locator('a[href^="tel:"]').count(), 0);
+                assert.doesNotMatch(await ficha.innerText(), /llamar al colegio|actualizaci[oó]n del cat[aá]logo/i);
+                assert.equal(await ficha.locator('.pf-sources a').count(), c.fuentes.length);
+                await page.click('#closeDetail');
+                assert.equal(await abrir.evaluate(e=>e===document.activeElement),true);
+            }
+        });
         await paso('los recuadros de confianza están visibles', async () => {
             assert.equal(await page.locator('.trust li').count(), 3);
         });
@@ -75,6 +90,13 @@ async function paso(nombre, fn) {
             assert.equal(await movil.getAttribute('[data-quick="privado"]','aria-pressed'), 'true');
             await movil.click('[data-quick="publico"]');
             assert.equal(await movil.inputValue('#gestion'), 'publico');
+            assert.equal(await movil.locator('.card').count(), publicos);
+        });
+        await paso('la ficha móvil cabe en la pantalla y permite volver al catálogo filtrado', async () => {
+            await movil.locator('.detail-button').first().click();
+            assert.equal(await movil.locator('#detail').evaluate(d=>d.scrollWidth<=d.clientWidth),true);
+            await movil.keyboard.press('Escape');
+            assert.equal(await movil.locator('#detail').isVisible(),false);
             assert.equal(await movil.locator('.card').count(), publicos);
         });
         await paso('en celular no hay desplazamiento horizontal', async () => {
