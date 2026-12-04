@@ -1,41 +1,55 @@
-# Colegio Cerca · Villa El Salvador
+# Colegios Cerca · Villa El Salvador
 
-Borrador de documentación de la entrega final de Herramientas de Desarrollo.
+**[🌐 Abrir el directorio en Render](https://colegio-cerca-ves.onrender.com/)** · [📋 Kanban](https://github.com/users/CAMILABERROCAL/projects/1/views/6) · [📅 Roadmap](https://github.com/users/CAMILABERROCAL/projects/1/views/4) · [📊 Contribuciones](https://github.com/CAMILABERROCAL/PixelVault-JSON/graphs/contributors)
 
-Colegio Cerca permite encontrar diez colegios de Villa El Salvador, consultar niveles educativos, dirección y fuentes, y comparar coincidencias según los filtros elegidos. La aplicación completa está en `web/`. El navegador carga el catálogo desde `web/datos/colegios.json`. Nginx sirve las páginas, los scripts, los datos y las fotos desde la misma imagen.
+Directorio público para familias de Villa El Salvador. Reúne **10 colegios: 5 públicos y 5 privados**. Sin iniciar sesión, puedes buscar por nombre, filtrar por tipo de gestión y abrir la ficha de cada institución para consultar sus niveles, dirección, mapa y medios de contacto disponibles. El orden por coincidencias refleja tus preferencias; no califica la calidad de los colegios.
 
-## Sitio público en Render
+[![Portada de Colegios Cerca: buscador de Villa El Salvador y tarjetas con los logos de los colegios](docs/img/portada-colegios.webp)](https://colegio-cerca-ves.onrender.com/)
 
-[Abrir Colegio Cerca](https://colegio-cerca-ves.onrender.com/). Busca un colegio, filtra por gestión y abre su ficha. Para reproducir la publicación como sitio estático, conecta el repositorio en Render, selecciona una rama que contenga el sitio y configura `web` como directorio de publicación desde la raíz. El contenido está listo para servir sin compilación. La dirección pública permite mostrar el sitio desde otro dispositivo.
+## Qué mostrar en la exposición
 
-## Git y GitHub
+| Para ver… | Abre… | Prueba esto |
+|---|---|---|
+| El sistema funcionando | [Directorio público](https://colegio-cerca-ves.onrender.com/) | Selecciona **Públicos**, abre **Conocer el colegio** y vuelve al listado. El filtro se conserva. |
+| Qué tarea hizo cada integrante | [Kanban](https://github.com/users/CAMILABERROCAL/projects/1/views/6) y [Roadmap](https://github.com/users/CAMILABERROCAL/projects/1/views/4) | Abre una tarjeta para ver su responsable y evidencia; cambia al Roadmap para ver sus fechas. |
+| El historial de aportes | [Gráfico de contribuidores](https://github.com/CAMILABERROCAL/PixelVault-JSON/graphs/contributors) y [commits de la entrega](https://github.com/CAMILABERROCAL/PixelVault-JSON/commits/entrega/colegio-cerca/) | El gráfico corresponde a la rama predeterminada. Consulta también los commits de entrega y los issues: el trabajo del tablero no se mide en commits. |
+| Las pruebas automáticas | [Suite aprobada](https://github.com/CAMILABERROCAL/PixelVault-JSON/actions/runs/47281784382) y [prueba de navegador](https://github.com/CAMILABERROCAL/PixelVault-JSON/actions/runs/47281784409) | Abre el trabajo y despliega el paso de pruebas para ver qué se comprobó en la versión presentada. |
 
-La rama de presentación es `entrega/colegio-cerca`. Se preparó sobre `feature/camila-colegios-ves`, con los aportes Docker de los PR 30 a 32 y las pruebas de `feature/jhair-actions-colegios`. En GitHub, abre los commits y el historial de los pull requests para mostrar cómo se revisaron e integraron los cambios. El manifiesto de esta entrega es `k8s/colegio-cerca.yaml`.
+## Equipo y evidencias
 
-## GitHub Actions
+| Integrante | Aporte | Evidencia |
+|---|---|---|
+| **Camila Andrea Berrocal Reyes** | Desarrolló el catálogo, los filtros y las fichas; publicó el sitio en Render y comprobó el despliegue de Kubernetes en su laptop. | [Rediseño de la web · PR #49](https://github.com/CAMILABERROCAL/PixelVault-JSON/pull/49) |
+| **Jhair Christopher Meza Alcedo** | Automatizó pruebas de datos, filtros, fichas, logos y navegación en escritorio y celular con GitHub Actions. | [Suite del catálogo](https://github.com/CAMILABERROCAL/PixelVault-JSON/blob/entrega/colegio-cerca/.github/workflows/jhair-suite-completa.yml) |
+| **Alexander Javier Cuzcano Quispe** | Preparó la imagen Nginx, configuró el servicio de Compose y comprobó su ejecución en el puerto 8082. | [Imagen Docker · PR #35](https://github.com/CAMILABERROCAL/PixelVault-JSON/pull/35) y [prueba de Compose](https://github.com/CAMILABERROCAL/PixelVault-JSON/issues/45#issuecomment-7404027748) |
+| **Fernando Diego Camasca Rodríguez** | Documentó Kubernetes en la etapa anterior. Para esta entrega se le asignó validar Compose; la prueba de apoyo registrada corresponde a Alexander. | [Aporte de Kubernetes](https://github.com/CAMILABERROCAL/PixelVault-JSON/commit/2e68eb6) y [tarea #45](https://github.com/CAMILABERROCAL/PixelVault-JSON/issues/45) |
+| **Jair Stiven Usnayo Huamani** | Organizó tareas y evidencias en GitHub Projects. Mantuvo el Kanban y el Roadmap con apoyo de Camila. | [Tablero y evidencias · issue #46](https://github.com/CAMILABERROCAL/PixelVault-JSON/issues/46) |
 
-Los diez workflows con prefijo Jhair verifican sintaxis JavaScript, estructura HTML, catálogo, filtros, fichas, logos y enlaces, respuesta HTTP, la imagen Docker del sitio, una suite completa que reúne todas las pruebas y una prueba de navegador. En la pestaña Actions elige la ejecución de la rama de entrega y abre los pasos del trabajo para mostrar el resultado. Con Node.js también se puede repetir la suite desde la raíz.
+## Código y ejecución
+
+La versión de presentación está en **[entrega/colegio-cerca](https://github.com/CAMILABERROCAL/PixelVault-JSON/tree/entrega/colegio-cerca)**. El repositorio conserva su nombre histórico, PixelVault-JSON. Para el directorio, los archivos relevantes son [web/](https://github.com/CAMILABERROCAL/PixelVault-JSON/tree/entrega/colegio-cerca/web), el [catálogo JSON](https://github.com/CAMILABERROCAL/PixelVault-JSON/blob/entrega/colegio-cerca/web/datos/colegios.json), [Dockerfile.web](https://github.com/CAMILABERROCAL/PixelVault-JSON/blob/entrega/colegio-cerca/Dockerfile.web), [compose.yaml](https://github.com/CAMILABERROCAL/PixelVault-JSON/blob/entrega/colegio-cerca/compose.yaml) y el [manifiesto de Kubernetes](https://github.com/CAMILABERROCAL/PixelVault-JSON/blob/entrega/colegio-cerca/k8s/colegio-cerca.yaml).
+
+### Ejecutar con Docker Compose
+
+Desde la carpeta de la rama de entrega, abre PowerShell con Docker Desktop en ejecución:
 
 ```powershell
-node --test pruebas/colegios.test.cjs pruebas/detalle-colegios.test.cjs pruebas/estructura-html-colegios.test.cjs pruebas/filtros-colegios.test.cjs pruebas/imagenes-colegios.test.cjs
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+docker compose up -d --build ranking-colegios
+docker compose ps ranking-colegios
 ```
 
-## Docker
+Abre [localhost:8082](http://localhost:8082). La copia de `.env.example` permite que Compose lea las variables del servicio histórico; el directorio escolar no solicita credenciales. Para detener solo el directorio: `docker compose stop ranking-colegios`. [Guía y capturas de Docker](https://github.com/CAMILABERROCAL/PixelVault-JSON/blob/entrega/colegio-cerca/docs/ejecucion-docker-colegios.md).
 
-`Dockerfile.web` copia el sitio a Nginx. Para una demostración independiente de Kubernetes, abre Docker Desktop en modo de contenedores Linux y ejecuta desde la carpeta del proyecto:
+### Mostrar Kubernetes en Docker Desktop
+
+Con Kubernetes activo en Docker Desktop, ejecuta [PRESENTAR.cmd](https://github.com/CAMILABERROCAL/PixelVault-JSON/blob/entrega/colegio-cerca/PRESENTAR.cmd) desde PowerShell:
 
 ```powershell
-docker build -f Dockerfile.web -t colegio-cerca:ves-v1 .
-docker run --rm -p 8082:80 colegio-cerca:ves-v1
+.\PRESENTAR.cmd
 ```
 
-Abre http://localhost:8082. Ctrl+C detiene esta demostración. [Capturas del equipo](docs/ejecucion-docker-colegios.md).
-
-## Kubernetes en Docker Desktop
-
-Activa Kubernetes en Docker Desktop y espera a que el clúster esté en ejecución. En Windows, haz doble clic en **PRESENTAR.cmd**. El archivo comprueba Docker y el contexto docker-desktop, construye la imagen, aplica el Deployment y el Service en el namespace default, espera al Pod y muestra el estado. El Service dirige tráfico al puerto 80 del contenedor seleccionado por la etiqueta app=colegio-cerca.
-
-Con la ventana abierta, entra a http://localhost:8083. El reenvío de puertos usa el Service. Abre una ficha y cambia un filtro para probar la aplicación desde el clúster. En una segunda ventana de PowerShell comprueba:
+Cuando aparezca **Forwarding**, deja abierta esa terminal y visita [localhost:8083](http://localhost:8083). En otra terminal comprueba el Pod, el Service y el catálogo:
 
 ```powershell
 kubectl --context docker-desktop -n default get pods -l app=colegio-cerca
@@ -43,7 +57,18 @@ kubectl --context docker-desktop -n default get service colegio-cerca
 (Invoke-RestMethod http://localhost:8083/datos/colegios.json).colegios.Count
 ```
 
-Para la exposición guarda una captura del Pod con READY 1/1 y STATUS Running, otra del Service y otra del directorio con localhost:8083 visible. El último comando debe devolver 10. Mantén abierta la ventana de PRESENTAR.cmd durante la demostración.
+En la demostración se obtuvo **1/1 Running**, un Service **ClusterIP** con puerto **80/TCP** y **10** colegios.
+
+### Repetir las pruebas y la publicación
+
+Con Node.js 24 y desde la raíz del repositorio:
+
+```powershell
+$pruebas = (Get-ChildItem pruebas/*colegios.test.cjs).FullName
+node --test $pruebas
+```
+
+La suite de la entrega pasó **43 pruebas**. La navegación en Chromium se comprueba por separado en [GitHub Actions](https://github.com/CAMILABERROCAL/PixelVault-JSON/actions/runs/47281784409). Para reproducir la publicación en Render, configura un sitio estático con la raíz del repositorio como contexto y `web` como directorio de publicación. El sitio no necesita compilación.
 
 ### Diagnóstico
 
