@@ -35,8 +35,9 @@ test('rutaMapa devuelve vacío si el enlace no es válido o no es HTTPS', () => 
     }
 });
 
-test('la tarjeta solo ofrece ver la ficha y el botón de filtros móvil existe', () => {
+test('el distrito es fijo y la tarjeta permite conocer el colegio', () => {
+    assert.doesNotMatch(html, /<select[^>]*id="distrito"/);
+    assert.match(html, /<strong>Villa El Salvador<\/strong>/);
     assert.ok(!app.includes('accionesColegio'));
-    assert.ok(html.includes('id="toggleFilters"'));
-    assert.match(html, /Villa El Salvador\. <br>/);
+    assert.ok(app.includes('Conocer el colegio'));
 });

@@ -10,6 +10,26 @@ const total = colegios.length;
 const publicos = colegios.filter(c => c.gestion === 'publico').length;
 const privados = colegios.filter(c => c.gestion === 'privado').length;
 
+async function comprobarLogos(page) {
+    assert.equal(await page.locator('.card img').count(), total);
+    for (const img of await page.locator('.school-logo-panel img').all()) {
+        await img.scrollIntoViewIfNeeded();
+        const completo = await img.evaluate(async el => {
+            await el.decode();
+            const css = getComputedStyle(el);
+            const panel = el.closest('.school-logo-panel').getBoundingClientRect();
+            const rect = el.getBoundingClientRect();
+            return el.naturalWidth > 0 && rect.width > 0 && rect.height > 0 &&
+                css.objectFit === 'contain' && css.objectPosition === '50% 50%' &&
+                !css.objectViewBox?.includes('inset') && css.borderRadius === '0px' &&
+                rect.left >= panel.left && rect.right <= panel.right + 1 &&
+                rect.top >= panel.top && rect.bottom <= panel.bottom + 1;
+        });
+        assert.ok(completo, await img.getAttribute('alt'));
+    }
+    assert.equal(await page.locator('.school-logo-panel img').count(), total);
+}
+
 async function paso(nombre, fn) {
     try { await fn(); console.log('OK   ' + nombre); }
     catch (e) { console.error('FALLA ' + nombre + '\n      ' + e.message); process.exitCode = 1; }
@@ -28,7 +48,7 @@ async function paso(nombre, fn) {
             assert.equal(await page.locator('.card').count(), total);
         });
         await paso('cada tarjeta tiene su logo y botón de detalle', async () => {
-            assert.equal(await page.locator('.card .school-image').count(), total);
+            await comprobarLogos(page);
             assert.equal(await page.locator('.card .detail-button').count(), total);
         });
         await paso('el filtro Públicos y Privados cuenta bien', async () => {
@@ -60,6 +80,21 @@ async function paso(nombre, fn) {
             await page.click('#closeDetail');
             assert.equal(await page.evaluate(() => document.querySelector('#detail').open), false);
         });
+        await paso('las diez fichas muestran sus propios contactos y no ofrecen llamadas ni fecha de catálogo', async () => {
+            for (const c of colegios) {
+                const abrir = page.locator(`[data-detail="${c.id}"]`);
+                await abrir.click();
+                const ficha = page.locator('#detail');
+                assert.equal(await ficha.locator('h2').innerText(), c.nombre);
+                assert.equal(await ficha.locator('.pf-number').count(), c.telefono ? 1 : 0);
+                if (c.telefono) assert.equal((await ficha.locator('.pf-number').innerText()).replace(/\D/g,''), c.telefono);
+                assert.equal(await ficha.locator('a[href^="tel:"]').count(), 0);
+                assert.doesNotMatch(await ficha.innerText(), /llamar al colegio|actualizaci[oó]n del cat[aá]logo/i);
+                assert.equal(await ficha.locator('.pf-sources a').count(), c.fuentes.length);
+                await page.click('#closeDetail');
+                assert.equal(await abrir.evaluate(e=>e===document.activeElement),true);
+            }
+        });
         await paso('los recuadros de confianza están visibles', async () => {
             assert.equal(await page.locator('.trust li').count(), 3);
         });
@@ -68,18 +103,25 @@ async function paso(nombre, fn) {
         movil.on('pageerror', e => errores.push(e.message));
         await movil.goto(BASE);
         await movil.waitForSelector('.card');
-        await paso('en celular los filtros arrancan plegados y se despliegan', async () => {
-            assert.equal(await movil.isVisible('#toggleFilters'), true);
-            assert.equal(await movil.isVisible('#gestion'), false);
-            await movil.click('#toggleFilters');
-            assert.equal(await movil.getAttribute('#toggleFilters', 'aria-expanded'), 'true');
-            assert.equal(await movil.isVisible('#gestion'), true);
+        await paso('los logos se ven completos en móvil', () => comprobarLogos(movil));
+        await paso('en celular el tipo de colegio y los botones rápidos están sincronizados', async () => {
+            await movil.selectOption('#gestion','privado');
+            await movil.click('#searchButton');
+            assert.equal(await movil.locator('.card').count(), privados);
+            assert.equal(await movil.getAttribute('[data-quick="privado"]','aria-pressed'), 'true');
+            await movil.click('[data-quick="publico"]');
+            assert.equal(await movil.inputValue('#gestion'), 'publico');
+            assert.equal(await movil.locator('.card').count(), publicos);
+        });
+        await paso('la ficha móvil cabe en la pantalla y permite volver al catálogo filtrado', async () => {
+            await movil.locator('.detail-button').first().click();
+            assert.equal(await movil.locator('#detail').evaluate(d=>d.scrollWidth<=d.clientWidth),true);
+            await movil.keyboard.press('Escape');
+            assert.equal(await movil.locator('#detail').isVisible(),false);
+            assert.equal(await movil.locator('.card').count(), publicos);
         });
         await paso('en celular no hay desplazamiento horizontal', async () => {
             assert.equal(await movil.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-        });
-        await paso('en escritorio el botón de filtros móvil no se ve', async () => {
-            assert.equal(await page.isVisible('#toggleFilters'), false);
         });
         await paso('no hubo errores de JavaScript en la página', async () => {
             assert.deepEqual(errores, []);

@@ -4,72 +4,42 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Explora y compara colegios públicos y privados en Villa El Salvador. Ubicación, niveles y fuentes de información en un solo lugar.">
-    <title>Colegio Cerca · Villa El Salvador</title>
+    <title>Colegios Cerca · Villa El Salvador</title>
     <link rel="icon" href="./img/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./css/estilos.css">
     <script src="./js/colegios-core.js" defer></script>
     <script src="./js/app.js" defer></script>
+    <link rel="stylesheet" href="./css/portada.css">
 </head>
 <body>
 <a class="skip" href="#directorio">Saltar al directorio</a>
 
 <!-- ============ CABECERA ============ -->
-<header class="header">
-    <div class="container nav">
-        <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">▥</span><span>Colegio<span class="brand-light">Cerca</span><small>VILLA EL SALVADOR</small></span></a>
-        <nav aria-label="Principal">
-            <a class="active" href="#directorio">Explorar colegios</a>
-            <button id="howButton" class="text-button">¿Cómo funciona?</button>
-            <span class="nav-location">Lima, Perú ↗</span>
-        </nav>
-    </div>
-</header>
-
+<header class="mast" id="inicio"><div class="shell mast-inner">
+<a class="wordmark" href="#inicio"><span class="mark"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2Zm9 2v14"/></svg></span>Colegios<span>Cerca</span></a>
+<nav aria-label="Principal"><a href="#inicio">Inicio</a><a href="#directorio">Explorar colegios</a><button id="howButton">Cómo funciona</button></nav>
+<a class="nav-cta" href="#buscador">Buscar colegio</a></div></header>
 <main>
-
-    <!-- ============ PORTADA (HERO) ============ -->
-    <section class="hero">
-        <div class="container hero-layout">
-            <div>
-                <p class="eyebrow"><span class="dot"></span> DIRECTORIO EDUCATIVO · VILLA EL SALVADOR</p>
-                <h1>Elige con confianza.<br><em>Colegios cerca de ti.</em></h1>
-                <p class="hero-copy">Conoce colegios públicos y privados de Villa El Salvador. <br>Compara niveles y ubicación, y revisa de dónde sale cada dato.</p>
-                <a class="hero-link" href="#directorio">Encuentra tu colegio <span>↓</span></a>
-            </div>
-            <div class="hero-art" aria-hidden="true">
-                <div class="orbit"></div>
-                <div class="sun">✦</div>
-                <div class="school">
-                    <div class="school-roof"></div>
-                    <span class="school-clock">◷</span>
-                    <div class="windows"><i></i><i></i><i></i><i></i></div>
-                    <div class="door"></div>
-                </div>
-                <span class="art-label label-one">Un nuevo comienzo ✦</span>
-                <span class="art-label label-two">Tu comunidad, tu futuro</span>
-                <div class="tree tree-one"></div>
-                <div class="tree tree-two"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ BUSCADOR ============ -->
-    <section class="container finder" aria-label="Buscador">
-        <label for="search">¿Qué colegio estás buscando?</label>
-        <div class="search-row">
-            <span aria-hidden="true">⌕</span>
-            <input id="search" type="search" placeholder="Nombre del colegio, sede o dirección…" autocomplete="off">
-            <button id="searchButton" class="primary">Buscar colegios <span aria-hidden="true">→</span></button>
-        </div>
-        <div class="quick-filters" aria-label="Tipo de búsqueda">
-            <button data-quick="todos" aria-pressed="true">Todos los colegios</button>
-            <button data-quick="publico" aria-pressed="false">Públicos</button>
-            <button data-quick="privado" aria-pressed="false">Privados</button>
-        </div>
-    </section>
-
-    <!-- ============ RECUADROS DE CONFIANZA ============ -->
-    <section class="container trust" aria-label="Nuestros compromisos">
+<section class="welcome" aria-labelledby="headline"><div class="shell welcome-inner">
+<div class="intro"><span class="flag">Tu próximo colegio está cerca</span><h1 id="headline">Un gran futuro<br>empieza <em>cerca<br> de casa.</em></h1>
+<p>Descubre y compara colegios de Villa El Salvador en un solo lugar.</p></div>
+<div class="portrait"><img src="./img/estudiantes-portada.webp" width="612" height="408" alt="Imagen referencial de estudiantes con mochilas en un colegio" fetchpriority="high"><span aria-hidden="true" class="rays">✳</span></div>
+</div></section>
+<form class="searchbar shell" id="buscador" aria-label="Buscar colegios">
+<div class="district"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Distrito</small><strong>Villa El Salvador</strong></div></div>
+<label class="management"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></svg><span><small>Tipo de colegio</small><select id="gestion"><option value="">Todos los colegios</option><option value="publico">Públicos</option><option value="privado">Privados</option></select></span></label>
+<button class="go" id="searchButton" type="submit"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg> Buscar colegios</button></form>
+<section id="directorio" class="shell listing" aria-labelledby="listing-title">
+<p class="overline">EL DIRECTORIO / VILLA EL SALVADOR</p><h2 id="listing-title">Explora colegios de tu zona<span>.</span></h2>
+<div class="toolbar"><div class="chips" role="group" aria-label="Tipo de colegio">
+<button type="button" data-quick="todos" aria-pressed="true">Todos</button><button type="button" data-quick="publico" aria-pressed="false">Públicos</button><button type="button" data-quick="privado" aria-pressed="false">Privados</button></div>
+<label class="name-search"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="Buscar por nombre, sede o dirección" placeholder="Nombre, sede o dirección"></label></div>
+<div class="list-tools"><p id="count" role="status">Cargando el directorio…</p>
+<details class="more"><summary>Más opciones</summary><div class="extras"><label>Nivel documentado<select id="nivel"><option value="">Todos</option><option value="primaria">Primaria</option><option value="secundaria">Secundaria</option></select></label>
+<label>Ordenar por<select id="sort"><option value="nombre">Nombre A–Z</option><option value="ranking">Coincidencia con mi nivel</option></select></label><button type="button" id="clear">Limpiar filtros</button></div></details></div>
+<p id="rankingNote" hidden>Se prioriza el nivel seleccionado dentro del tipo de colegio elegido. No es una evaluación de calidad educativa.</p>
+<div id="cards" class="school-grid" aria-busy="true"></div><p class="catalog-note">Catálogo inicial, no exhaustivo · <span id="updated"></span></p>
+</section>    <section class="container trust" aria-label="Nuestros compromisos">
         <ul>
             <li>
                 <span class="trust-icon" aria-hidden="true">✓</span>
@@ -84,57 +54,6 @@
                 <div><strong>Sin puntajes ni ranking de calidad</strong><p>Solo mostramos información; la decisión es de tu familia.</p></div>
             </li>
         </ul>
-    </section>
-
-    <!-- ============ DIRECTORIO: FILTROS + TARJETAS ============ -->
-    <section id="directorio" class="container directory">
-
-        <!-- Filtros (columna izquierda) -->
-        <aside class="filters">
-            <div class="filter-heading">
-                <h2>Afina tu búsqueda</h2>
-                <button id="toggleFilters" type="button" class="filters-toggle" aria-expanded="false">Mostrar ▾</button>
-                <button id="clear" class="text-button">Limpiar</button>
-            </div>
-            <label for="gestion">Tipo de gestión</label>
-            <select id="gestion">
-                <option value="">Todos</option>
-                <option value="publico">Público</option>
-                <option value="privado">Privado</option>
-            </select>
-            <label for="nivel">Nivel educativo</label>
-            <select id="nivel">
-                <option value="">Todos los niveles</option>
-                <option value="primaria">Primaria</option>
-                <option value="secundaria">Secundaria</option>
-            </select>
-            <div class="sidebar-note">
-                <span aria-hidden="true">✧</span>
-                <strong>Confirma antes de decidir</strong>
-                <p>Los costos y las vacantes cambian. Consúltalos directamente con el colegio.</p>
-            </div>
-        </aside>
-
-        <!-- Resultados (las tarjetas las genera app.js dentro de #cards) -->
-        <div class="results">
-            <div class="results-top">
-                <div>
-                    <p class="eyebrow">EXPLORA TU DISTRITO</p>
-                    <h2>Colegios en Villa El Salvador</h2>
-                    <p id="count" role="status" aria-live="polite">Cargando el directorio…</p>
-                </div>
-                <label class="sort-label" for="sort">Ordenar por
-                    <select id="sort">
-                        <option value="nombre">Nombre A–Z</option>
-                        <option value="ranking">Coincidencia con mis filtros</option>
-                    </select>
-                </label>
-            </div>
-            <p id="rankingNote" class="ranking-note" hidden>La coincidencia considera el tipo de gestión y el nivel educativo seleccionados. No es una evaluación de calidad educativa. Los datos desconocidos no suman coincidencias.</p>
-            <div id="cards" class="cards" aria-busy="true"></div>
-            <p class="catalog-note">Catálogo inicial, no exhaustivo · <span id="updated"></span> · Sin registro ni inicio de sesión.</p>
-        </div>
-
     </section>
 
     <!-- ============ FRANJA INFORMATIVA ============ -->
@@ -152,7 +71,7 @@
 <!-- ============ PIE DE PÁGINA ============ -->
 <footer>
     <div class="container footer-content">
-        <span class="brand">Colegio<span class="brand-light">Cerca</span></span>
+        <span class="brand">Colegios <span class="brand-light">Cerca</span></span>
         <p>Proyecto académico · Herramientas de Desarrollo<br>Villa El Salvador, Lima · Sin afiliación a los colegios.</p>
         <a href="#directorio">Volver al directorio ↑</a>
     </div>
@@ -160,7 +79,7 @@
 
 <!-- ============ VENTANAS EMERGENTES ============ -->
 <dialog id="detail" aria-labelledby="detailTitle">
-    <button class="close" id="closeDetail" aria-label="Cerrar información">×</button>
+    <button class="profile-back" type="button" id="closeDetail" autofocus>← Volver a colegios</button>
     <div id="detailContent"></div>
 </dialog>
 
@@ -170,7 +89,7 @@
     <h2 id="aboutTitle">Tu búsqueda, con contexto.</h2>
     <p>Este directorio académico reúne fichas de colegios de Villa El Salvador. No es un ranking oficial ni una evaluación de su calidad.</p>
     <h3>¿Cómo se ordenan los resultados?</h3>
-    <p>Por defecto, alfabéticamente. Puedes ordenar por coincidencia con tus preferencias. En este último caso mostramos también opciones que no cumplen todos los filtros, indicando cuántos criterios coinciden. Cada criterio seleccionado pesa lo mismo; la búsqueda por texto siempre se respeta.</p>
+    <p>Por defecto, alfabéticamente. Puedes ordenar por coincidencia con tus preferencias. En este último caso mostramos también opciones del tipo elegido que no coinciden con el nivel, indicando cuántos criterios coinciden. Cada criterio seleccionado pesa lo mismo; la búsqueda por texto siempre se respeta.</p>
     <h3>Niveles educativos</h3>
     <p>Las fichas indican solo los niveles documentados, que pueden no cubrir toda la oferta del colegio.</p>
     <h3>Identidad e información</h3>
