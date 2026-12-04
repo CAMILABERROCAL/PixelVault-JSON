@@ -10,6 +10,26 @@ const total = colegios.length;
 const publicos = colegios.filter(c => c.gestion === 'publico').length;
 const privados = colegios.filter(c => c.gestion === 'privado').length;
 
+async function comprobarLogos(page) {
+    assert.equal(await page.locator('.card img').count(), total);
+    for (const img of await page.locator('.school-logo-panel img').all()) {
+        await img.scrollIntoViewIfNeeded();
+        const completo = await img.evaluate(async el => {
+            await el.decode();
+            const css = getComputedStyle(el);
+            const panel = el.closest('.school-logo-panel').getBoundingClientRect();
+            const rect = el.getBoundingClientRect();
+            return el.naturalWidth > 0 && rect.width > 0 && rect.height > 0 &&
+                css.objectFit === 'contain' && css.objectPosition === '50% 50%' &&
+                !css.objectViewBox?.includes('inset') && css.borderRadius === '0px' &&
+                rect.left >= panel.left && rect.right <= panel.right + 1 &&
+                rect.top >= panel.top && rect.bottom <= panel.bottom + 1;
+        });
+        assert.ok(completo, await img.getAttribute('alt'));
+    }
+    assert.equal(await page.locator('.school-logo-panel img').count(), total);
+}
+
 async function paso(nombre, fn) {
     try { await fn(); console.log('OK   ' + nombre); }
     catch (e) { console.error('FALLA ' + nombre + '\n      ' + e.message); process.exitCode = 1; }
@@ -28,7 +48,7 @@ async function paso(nombre, fn) {
             assert.equal(await page.locator('.card').count(), total);
         });
         await paso('cada tarjeta tiene su logo y botón de detalle', async () => {
-            assert.equal(await page.locator('.card .school-image').count(), total);
+            await comprobarLogos(page);
             assert.equal(await page.locator('.card .detail-button').count(), total);
         });
         await paso('el filtro Públicos y Privados cuenta bien', async () => {
@@ -83,6 +103,7 @@ async function paso(nombre, fn) {
         movil.on('pageerror', e => errores.push(e.message));
         await movil.goto(BASE);
         await movil.waitForSelector('.card');
+        await paso('los logos se ven completos en móvil', () => comprobarLogos(movil));
         await paso('en celular el tipo de colegio y los botones rápidos están sincronizados', async () => {
             await movil.selectOption('#gestion','privado');
             await movil.click('#searchButton');

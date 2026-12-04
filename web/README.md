@@ -73,9 +73,5 @@ Las rutas relativas funcionan bajo el subdirectorio del repositorio en Pages. No
 - Prueba mínima: `/` y `/datos/colegios.json` responden; búsqueda, filtros y detalles funcionan desde la URL del Service.
 - Alexander modifica Docker; Diego agrega k8s/. Esta entrega no cambia sus archivos.
 
-### Portadas del directorio
-La fotografía principal es `img/estudiantes-portada.webp`. En cada registro de
-`datos/colegios.json`, `imagenUrl` conserva el escudo y `portadaUrl` admite una
-imagen local (por ejemplo, `./img/pamer-fachada.webp`) o una URL HTTPS directa.
-Si no hay foto o la carga falla, la tarjeta muestra una ilustración identificada
-como referencial. El selector «Tipo de colegio» y los botones de gestión están sincronizados.
+### Imágenes del directorio
+La fotografía principal es `img/estudiantes-portada.webp`. Las tarjetas y fichas usan el logo indicado en `imagenUrl` de cada colegio en `datos/colegios.json`. El directorio centra los logos y conserva sus proporciones, tanto para escudos verticales como para marcas horizontales.

@@ -39,10 +39,9 @@ function tarjetaColegio(c, orden) {
   const coincidencia = orden === 'ranking'
     ? `<p class="match">${c.coincidencia.total ? `${c.coincidencia.aciertos} de ${c.coincidencia.total} criterios coinciden` : 'Selecciona tus preferencias'}</p>` : '';
   const niveles = c.niveles.length ? c.niveles.map(n => etiquetas[n]) : ['Niveles por confirmar'];
-  const foto = ColegiosCore.imagenSegura(c.portadaUrl);
   return `<article class="school-card card card--${publico ? 'publico' : 'privado'}">
-    <div class="campus-cover">${foto ? `<img class="campus-photo" alt="Portada de ${escapeHTML(c.nombre)}" src="${escapeHTML(foto)}" loading="lazy">` : ''}<span class="cover-caption" ${foto ? 'hidden' : ''}>Ilustración referencial</span></div>
-    <div class="card-in"><div class="crest-row">${imagenColegio(c)}<span class="kind">${publico ? 'Público' : 'Privado'}</span></div>
+    <div class="school-logo-panel">${imagenColegio(c)}</div>
+    <div class="card-in"><span class="kind">${publico ? 'Público' : 'Privado'}</span>
     <h3>${escapeHTML(c.nombre)}</h3><p class="card-place"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> ${escapeHTML(c.sede)}</p><p class="card-levels"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></svg> ${niveles.map(escapeHTML).join(' · ')}</p>${coincidencia}
     <button class="detail-button" type="button" data-detail="${escapeHTML(c.id)}" aria-label="Conocer el colegio: ${escapeHTML(c.nombre)}">Conocer el colegio <span aria-hidden="true">→</span></button></div></article>`;
 }
@@ -55,11 +54,6 @@ function render() {
   $('#cards').innerHTML = lista.length ? lista.map(c => tarjetaColegio(c, f.orden)).join('') : '<div class="empty"><h3>No encontramos coincidencias</h3><p>Prueba otro nombre o limpia los filtros.</p><button class="primary" id="emptyClear">Limpiar filtros</button></div>';
   if ($('#emptyClear')) $('#emptyClear').onclick=limpiar;
   prepararImagenes($('#cards'));
-  document.querySelectorAll('.campus-photo').forEach(img => {
-    const fallo = () => { if (img.nextElementSibling) img.nextElementSibling.hidden = false; img.remove(); };
-    img.addEventListener('error', fallo, {once:true});
-    if (img.complete && !img.naturalWidth) fallo();
-  });
 }
 function limpiar(){['search','gestion','nivel'].forEach(id=>$('#'+id).value='');$('#sort').value='nombre';render();}
 function detalle(id) {
