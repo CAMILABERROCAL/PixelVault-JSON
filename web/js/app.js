@@ -25,9 +25,22 @@ function direccionColegio(c) {
   return url ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" aria-label="${direccion}: abrir en Google Maps">${direccion} ↗</a>` : direccion;
 }
 function recuadroTelefono(numero) {
-  if (!/^\d{7,15}$/.test(numero || '')) return '';
-  const visible = numero.replace(/^(01)(\d{7})$/, '($1) $2').replace(/^(9\d{2})(\d{3})(\d{3})$/, '$1 $2 $3');
-  return `<div><strong>Teléfono</strong><a href="tel:${numero}">${visible}</a></div>`;
+    const visible = ColegiosCore.telefonoVisible(numero);
+    return visible ? `<div><strong>Teléfono</strong><a href="tel:${numero}">${visible}</a></div>` : '';
+}
+
+function mapaColegio(c) {
+    const src = ColegiosCore.mapaEmbebido(c.googleMapsUrl);
+    if (!src) return '';
+    return `<h3>Ubicación</h3><div class="mapa"><iframe src="${escapeHTML(src)}" title="Mapa con la ubicación de ${escapeHTML(c.nombre)}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div><p class="source-note">Ubicación referencial: confirma la dirección con el colegio antes de visitarlo.</p>`;
+}
+
+function accionesColegio(c) {
+    const ruta = ColegiosCore.rutaMapa(c.googleMapsUrl);
+    const visible = ColegiosCore.telefonoVisible(c.telefono);
+    const acciones = (ruta ? `<a href="${escapeHTML(ruta)}" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a ${escapeHTML(c.nombre)}">Cómo llegar ↗</a>` : '')
+        + (visible ? `<a href="tel:${c.telefono}" aria-label="Llamar a ${escapeHTML(c.nombre)}: ${visible}">Llamar</a>` : '');
+    return acciones ? `<div class="card-actions">${acciones}</div>` : '';
 }
 function filtros() {return {texto:$('#search').value,gestion:$('#gestion').value,nivel:$('#nivel').value,orden:$('#sort').value};}
 function tarjetaColegio(c, orden) {
@@ -42,6 +55,7 @@ function tarjetaColegio(c, orden) {
       ${coincidencia}<h3>${escapeHTML(c.nombre)}</h3>
       <p class="address">${direccionColegio(c)}</p>
       <div class="tags">${niveles.map(n => `<span class="tag">${escapeHTML(n)}</span>`).join('')}</div>
+      ${accionesColegio(c)}
       <button type="button" class="detail-button" data-detail="${escapeHTML(c.id)}" aria-label="Ver ficha de ${escapeHTML(c.nombre)}">Ver ficha del colegio</button>
     </div>
   </article>`;
@@ -60,13 +74,14 @@ function limpiar(){['search','gestion','nivel'].forEach(id=>$('#'+id).value='');
 function detalle(id) {
  const c=catalogo.find(c=>c.id===id);if(!c)return;
  const bloques=[['Gestión',c.gestion==='publico'?'Pública':'Privada'],['Niveles documentados',c.niveles.map(n=>etiquetas[n]).join(', ')||'Por confirmar'],['Dirección',c.direccion],['Turno',c.turno||'Consultar con el colegio']];
- $('#detailContent').innerHTML=`<div class="detail-heading">${imagenColegio(c)}<div><p class="eyebrow">VILLA EL SALVADOR</p><h2 id="detailTitle">${escapeHTML(c.nombre)}</h2><p>${escapeHTML(c.sede)}</p></div></div><p>${escapeHTML(c.descripcion)}</p>${c.notaUbicacion ? `<p class="location-note">${escapeHTML(c.notaUbicacion)}</p>` : ''}<div class="detail-grid">${bloques.map(([k,v])=>`<div><strong>${escapeHTML(k)}</strong>${k==='Dirección' ? direccionColegio(c) : escapeHTML(v)}</div>`).join('')}${recuadroTelefono(c.telefono)}</div><div class="detail-actions">${safeURL(c.sitioWebUrl) ? botonEnlace(c.sitioWebUrl, 'Página oficial') : ''}${botonEnlace(c.facebookUrl, c.facebookTipo === 'grupo' ? 'Grupo de Facebook' : 'Facebook')}</div><h3>Fuentes de esta ficha</h3><ul class="sources">${c.fuentes.map((u,i)=>{const url=safeURL(u);return url?`<li><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(new URL(url).hostname)} · fuente ${i+1} ↗</a></li>`:'';}).join('')}</ul><p class="source-note">Actualización del catálogo: ${escapeHTML(actualizado)}. Para conocer los costos y la disponibilidad de vacantes, comunícate directamente con el colegio. No se han asignado estrellas ni puntuaciones de calidad.</p>`;
+ $('#detailContent').innerHTML=`<div class="detail-heading">${imagenColegio(c)}<div><p class="eyebrow">VILLA EL SALVADOR</p><h2 id="detailTitle">${escapeHTML(c.nombre)}</h2><p>${escapeHTML(c.sede)}</p></div></div><p>${escapeHTML(c.descripcion)}</p>${c.notaUbicacion ? `<p class="location-note">${escapeHTML(c.notaUbicacion)}</p>` : ''}<div class="detail-grid">${bloques.map(([k,v])=>`<div><strong>${escapeHTML(k)}</strong>${k==='Dirección' ? direccionColegio(c) : escapeHTML(v)}</div>`).join('')}${recuadroTelefono(c.telefono)}</div><div class="detail-actions">${safeURL(c.sitioWebUrl) ? botonEnlace(c.sitioWebUrl, 'Página oficial') : ''}${botonEnlace(c.facebookUrl, c.facebookTipo === 'grupo' ? 'Grupo de Facebook' : 'Facebook')}</div>${mapaColegio(c)}<h3>Fuentes de esta ficha</h3><ul class="sources">${c.fuentes.map((u,i)=>{const url=safeURL(u);return url?`<li><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(new URL(url).hostname)} · fuente ${i+1} ↗</a></li>`:'';}).join('')}</ul><p class="source-note">Actualización del catálogo: ${escapeHTML(actualizado)}. Para conocer los costos y la disponibilidad de vacantes, comunícate directamente con el colegio. No se han asignado estrellas ni puntuaciones de calidad.</p>`;
  prepararImagenes($('#detailContent'));
  $('#detail').showModal();
 }
 $('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-detail]');if(b)detalle(b.dataset.detail);});
 for(const id of ['search','gestion','nivel','sort']) $('#'+id).addEventListener(id==='search'?'input':'change',render);
 $('#clear').onclick=limpiar;
+$('#toggleFilters').onclick=()=>{const abierto=$('.filters').classList.toggle('is-open');$('#toggleFilters').setAttribute('aria-expanded',String(abierto));$('#toggleFilters').textContent=abierto?'Ocultar ▴':'Mostrar ▾';};
 $('#searchButton').onclick=()=>{render();$('#directorio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
 document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{const v=b.dataset.quick;$('#gestion').value=['publico','privado'].includes(v)?v:'';$('#nivel').value='';render();});
 $('#closeDetail').onclick=()=>$('#detail').close();$('#closeAbout').onclick=()=>$('#about').close();

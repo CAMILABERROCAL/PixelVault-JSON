@@ -33,7 +33,24 @@
     const local = /^\.\/img\/[a-zA-Z0-9_./-]+\.(svg|png|webp|jpe?g)$/i.test(value) && !value.includes('..');
     return local ? value : enlaceSeguro(value);
   }
-  const api = { normalizar, seleccionar, criterios, enlaceSeguro, imagenSegura };
+  function telefonoVisible(numero) {
+    if (!/^\d{7,15}$/.test(numero || '')) return '';
+    return numero.replace(/^(01)(\d{7})$/, '($1) $2').replace(/^(9\d{2})(\d{3})(\d{3})$/, '$1 $2 $3');
+  }
+  function rutaMapa(value) {
+    const base = enlaceSeguro(value);
+    if (!base) return '';
+    const destino = new URL(base).searchParams.get('query');
+    return destino ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destino) : '';
+  }
+
+  function mapaEmbebido(value) {
+    const base = enlaceSeguro(value);
+    if (!base) return '';
+    const lugar = new URL(base).searchParams.get('query');
+    return lugar ? 'https://www.google.com/maps?q=' + encodeURIComponent(lugar) + '&hl=es&z=16&output=embed' : '';
+  }
+  const api = { normalizar, seleccionar, criterios, enlaceSeguro, imagenSegura, telefonoVisible, rutaMapa, mapaEmbebido };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ColegiosCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

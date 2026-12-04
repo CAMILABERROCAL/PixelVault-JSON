@@ -3,7 +3,7 @@ name: Jhair - Suite completa de colegios
 on:
   push:
     branches:
-      - feature/jhair-actions-colegios
+      - 'feature/jhair-*'
       - entrega/colegio-cerca
     paths:
       - 'web/**'
@@ -47,10 +47,4 @@ jobs:
           node --check web/js/colegios-core.js
 
       - name: Ejecutar toda la suite
-        run: |
-          node --test \
-            pruebas/colegios.test.cjs \
-            pruebas/detalle-colegios.test.cjs \
-            pruebas/estructura-html-colegios.test.cjs \
-            pruebas/filtros-colegios.test.cjs \
-            pruebas/imagenes-colegios.test.cjs
+        run: node --test pruebas/colegios.test.cjs pruebas/*-colegios.test.cjs
