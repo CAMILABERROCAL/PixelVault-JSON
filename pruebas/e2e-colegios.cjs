@@ -68,18 +68,17 @@ async function paso(nombre, fn) {
         movil.on('pageerror', e => errores.push(e.message));
         await movil.goto(BASE);
         await movil.waitForSelector('.card');
-        await paso('en celular los filtros arrancan plegados y se despliegan', async () => {
-            assert.equal(await movil.isVisible('#toggleFilters'), true);
-            assert.equal(await movil.isVisible('#gestion'), false);
-            await movil.click('#toggleFilters');
-            assert.equal(await movil.getAttribute('#toggleFilters', 'aria-expanded'), 'true');
-            assert.equal(await movil.isVisible('#gestion'), true);
+        await paso('en celular el tipo de colegio y los botones rápidos están sincronizados', async () => {
+            await movil.selectOption('#gestion','privado');
+            await movil.click('#searchButton');
+            assert.equal(await movil.locator('.card').count(), privados);
+            assert.equal(await movil.getAttribute('[data-quick="privado"]','aria-pressed'), 'true');
+            await movil.click('[data-quick="publico"]');
+            assert.equal(await movil.inputValue('#gestion'), 'publico');
+            assert.equal(await movil.locator('.card').count(), publicos);
         });
         await paso('en celular no hay desplazamiento horizontal', async () => {
             assert.equal(await movil.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-        });
-        await paso('en escritorio el botón de filtros móvil no se ve', async () => {
-            assert.equal(await page.isVisible('#toggleFilters'), false);
         });
         await paso('no hubo errores de JavaScript en la página', async () => {
             assert.deepEqual(errores, []);

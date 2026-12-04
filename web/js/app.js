@@ -10,7 +10,7 @@ function imagenColegio(c) {
 }
 function prepararImagenes(contenedor) {
   contenedor.querySelectorAll('.school-image').forEach(img => {
-    const fallo = () => {img.parentElement.setAttribute('aria-label', 'Imagen no disponible de ' + img.alt); img.remove();};
+    const fallo = () => {if (!img.parentElement) return; img.parentElement.setAttribute('aria-label', 'Imagen no disponible de ' + img.alt); img.remove();};
     img.addEventListener('error', fallo, {once:true});
     if (img.complete && img.naturalWidth === 0) fallo();
   });
@@ -40,26 +40,27 @@ function tarjetaColegio(c, orden) {
   const coincidencia = orden === 'ranking'
     ? `<p class="match">${c.coincidencia.total ? `${c.coincidencia.aciertos} de ${c.coincidencia.total} criterios coinciden` : 'Selecciona tus preferencias'}</p>` : '';
   const niveles = c.niveles.length ? c.niveles.map(n => etiquetas[n]) : ['Niveles por confirmar'];
-  return `<article class="card card--${publico ? 'publico' : 'privado'}">
-    <div class="card-top">${imagenColegio(c)}</div>
-    <div class="card-content">
-      <div class="card-meta"><span class="badge">${publico ? 'Público' : 'Privado'}</span><span class="sede">${escapeHTML(c.sede)}</span></div>
-      ${coincidencia}<h3>${escapeHTML(c.nombre)}</h3>
-      <p class="address">${direccionColegio(c)}</p>
-      <div class="tags">${niveles.map(n => `<span class="tag">${escapeHTML(n)}</span>`).join('')}</div>
-      <button type="button" class="detail-button" data-detail="${escapeHTML(c.id)}" aria-label="Ver ficha de ${escapeHTML(c.nombre)}">Ver ficha del colegio</button>
-    </div>
-  </article>`;
+  const foto = ColegiosCore.imagenSegura(c.portadaUrl);
+  return `<article class="school-card card card--${publico ? 'publico' : 'privado'}">
+    <div class="campus-cover">${foto ? `<img class="campus-photo" alt="Portada de ${escapeHTML(c.nombre)}" src="${escapeHTML(foto)}" loading="lazy">` : ''}<span class="cover-caption" ${foto ? 'hidden' : ''}>Ilustración referencial</span></div>
+    <div class="card-in"><div class="crest-row">${imagenColegio(c)}<span class="kind">${publico ? 'Público' : 'Privado'}</span></div>
+    <h3>${escapeHTML(c.nombre)}</h3><p class="card-place"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> ${escapeHTML(c.sede)}</p><p class="card-levels"><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></svg> ${niveles.map(escapeHTML).join(' · ')}</p>${coincidencia}
+    <button class="detail-button" type="button" data-detail="${escapeHTML(c.id)}" aria-label="Conocer el colegio: ${escapeHTML(c.nombre)}">Conocer el colegio <span aria-hidden="true">→</span></button></div></article>`;
 }
 function render() {
   const f = filtros();
   $('#rankingNote').hidden = f.orden !== 'ranking';
-  document.querySelectorAll('[data-quick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quick === 'todos' ? !f.gestion && !f.nivel : f.gestion === b.dataset.quick && !f.nivel)));
-  const lista = ColegiosCore.seleccionar(catalogo,f);
+  document.querySelectorAll('[data-quick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quick === 'todos' ? !f.gestion : f.gestion === b.dataset.quick)));
+  const lista = ColegiosCore.seleccionar(catalogo.filter(c => !f.gestion || c.gestion === f.gestion),f);
   $('#count').textContent = `${lista.length} ${lista.length===1?'opción disponible':'opciones disponibles'} en nuestro catálogo inicial`;
   $('#cards').innerHTML = lista.length ? lista.map(c => tarjetaColegio(c, f.orden)).join('') : '<div class="empty"><h3>No encontramos coincidencias</h3><p>Prueba otro nombre o limpia los filtros.</p><button class="primary" id="emptyClear">Limpiar filtros</button></div>';
   if ($('#emptyClear')) $('#emptyClear').onclick=limpiar;
   prepararImagenes($('#cards'));
+  document.querySelectorAll('.campus-photo').forEach(img => {
+    const fallo = () => { if (img.nextElementSibling) img.nextElementSibling.hidden = false; img.remove(); };
+    img.addEventListener('error', fallo, {once:true});
+    if (img.complete && !img.naturalWidth) fallo();
+  });
 }
 function limpiar(){['search','gestion','nivel'].forEach(id=>$('#'+id).value='');$('#sort').value='nombre';render();}
 function detalle(id) {
@@ -72,8 +73,7 @@ function detalle(id) {
 $('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-detail]');if(b)detalle(b.dataset.detail);});
 for(const id of ['search','gestion','nivel','sort']) $('#'+id).addEventListener(id==='search'?'input':'change',render);
 $('#clear').onclick=limpiar;
-$('#toggleFilters').onclick=()=>{const abierto=$('.filters').classList.toggle('is-open');$('#toggleFilters').setAttribute('aria-expanded',String(abierto));$('#toggleFilters').textContent=abierto?'Ocultar ▴':'Mostrar ▾';};
-$('#searchButton').onclick=()=>{render();$('#directorio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
+$('#buscador').onsubmit=e=>{e.preventDefault();render();$('#directorio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
 document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{const v=b.dataset.quick;$('#gestion').value=['publico','privado'].includes(v)?v:'';$('#nivel').value='';render();});
 $('#closeDetail').onclick=()=>$('#detail').close();$('#closeAbout').onclick=()=>$('#about').close();
 $('#howButton').onclick=$('#methodButton').onclick=()=>$('#about').showModal();

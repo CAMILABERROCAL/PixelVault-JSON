@@ -11,6 +11,7 @@
         "secundaria"
       ],
       "direccion": "Sector 3, grupo 16, manzana I, lote 2 A",
+      "portadaUrl": "",
       "imagenUrl": "./img/pamer-ves.png",
       "facebookUrl": "https://www.facebook.com/PamerVillaElSalvador?locale=es_LA",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=-12.224664962624%2C-76.932985782623",
@@ -33,6 +34,7 @@
         "secundaria"
       ],
       "direccion": "Av. Revolución 418",
+      "portadaUrl": "",
       "imagenUrl": "./img/saco-ves.png",
       "facebookUrl": "https://www.facebook.com/profile.php?id=100063698702061&locale=es_LA",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=-12.194652557373047%2C-76.94827270507812",
@@ -56,6 +58,7 @@
         "secundaria"
       ],
       "direccion": "Cruce de la Av. César Vallejo y la ruta E",
+      "portadaUrl": "",
       "imagenUrl": "./img/trilce-ves.png",
       "facebookUrl": "https://www.facebook.com/trilcevillaelsalvador.pe?locale=es_LA",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=-12.220912219055%2C-76.952589294437",
@@ -76,6 +79,7 @@
       "gestion": "privado",
       "niveles": [],
       "direccion": "Cruce de Prolongación Mateo Pumacahua y Av. Mariano Pastor Sevilla",
+      "portadaUrl": "",
       "imagenUrl": "./img/innova-laderas.png",
       "facebookUrl": "https://www.facebook.com/innovaschools?locale=es_LA",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Innova+Schools+Laderas+de+Villa%2C+Prolongaci%C3%B3n+Mateo+Pumacahua+y+Av.+Mariano+Pastor+Sevilla%2C+Villa+El+Salvador%2C+Lima%2C+Per%C3%BA",
@@ -99,6 +103,7 @@
         "secundaria"
       ],
       "direccion": "Sector 6, grupo 8A, Av. Mariano Pastor Sevilla",
+      "portadaUrl": "",
       "imagenUrl": "./img/maria-auxiliadora-ves.png",
       "facebookUrl": "",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=IEP+Mar%C3%ADa+Auxiliadora%2C+Sector+6%2C+Mz.+C%2C+lotes+15-16-17%2C+Villa+El+Salvador%2C+Lima%2C+Per%C3%BA",
@@ -121,6 +126,7 @@
         "secundaria"
       ],
       "direccion": "Av. Los Álamos s/n, sector 2",
+      "portadaUrl": "",
       "imagenUrl": "./img/ie6066-villa-el-salvador.png",
       "facebookUrl": "https://www.facebook.com/profile.php?id=100057734016697&locale=es_LA",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=I.E.+6066+Villa+El+Salvador%2C+Av.+Los+%C3%81lamos+s%2Fn%2C+sector+2%2C+Villa+El+Salvador%2C+Lima%2C+Per%C3%BA",
@@ -145,6 +151,7 @@
         "secundaria"
       ],
       "direccion": "Av. José Carlos Mariátegui 25",
+      "portadaUrl": "",
       "imagenUrl": "./img/ie7091-republica-del-peru.png",
       "facebookUrl": "https://www.facebook.com/ie7091?locale=es_LA",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=I.E.+7091+Rep%C3%BAblica+del+Per%C3%BA%2C+Villa+El+Salvador%2C+Lima%2C+Per%C3%BA",
@@ -169,6 +176,7 @@
         "secundaria"
       ],
       "direccion": "Av. Micaela Bastidas s/n, sector 2",
+      "portadaUrl": "",
       "imagenUrl": "./img/jorge-basadre-ves.png",
       "facebookUrl": "https://www.facebook.com/groups/222132301154457/community_help/?page_source=community_help_tab&locale=es_LA",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=I.E.+6048+Jorge+Basadre%2C+Av.+Micaela+Bastidas+s%2Fn%2C+sector+2%2C+Villa+El+Salvador%2C+Lima%2C+Per%C3%BA",
@@ -193,6 +201,7 @@
         "secundaria"
       ],
       "direccion": "Av. El Sol, grupo 6, sector 2",
+      "portadaUrl": "",
       "imagenUrl": "./img/ie6063-mariategui.png",
       "facebookUrl": "https://www.facebook.com/ie6063?locale=es_LA",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=I.E.+6063+Jos%C3%A9+Carlos+Mari%C3%A1tegui%2C+Av.+El+Sol%2C+grupo+6%2C+sector+2%2C+Villa+El+Salvador%2C+Lima%2C+Per%C3%BA",
@@ -215,6 +224,7 @@
         "secundaria"
       ],
       "direccion": "Calle Santa Rosa s/n, sector 2",
+      "portadaUrl": "",
       "imagenUrl": "./img/ie6065-peru-inglaterra.png",
       "facebookUrl": "https://www.facebook.com/groups/177370992323059?locale=es_LA",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=I.E.+6065+Per%C3%BA+Inglaterra%2C+Calle+Santa+Rosa+s%2Fn%2C+sector+2%2C+Villa+El+Salvador%2C+Lima%2C+Per%C3%BA",
