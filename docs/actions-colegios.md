@@ -9,3 +9,5 @@ En la pestaña Actions, selecciona una ejecución de la rama de entrega y abre e
 - **Imagen Docker del sitio:** construye `Dockerfile.web` desde cero, levanta el contenedor en el puerto 8082 y comprueba que Nginx sirve la página, el catálogo y los logos.
 
 Todos se ejecutan también con pull requests hacia `dev` y `entrega/colegio-cerca`.
+
+- **Prueba de navegador:** abre la página en Chromium, en escritorio y en celular, y comprueba que se muestren los colegios, que funcionen los filtros y la búsqueda, que la ficha abra con su mapa y que los filtros se plieguen en móvil.
