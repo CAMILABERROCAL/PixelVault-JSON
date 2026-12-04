@@ -67,3 +67,107 @@
 @media (prefers-reduced-motion: reduce) {
   .card, .card:hover { transition: none; transform: none; }
 }
+
+/* Mejoras de diseño: logos con aire, acciones en la tarjeta y filtros plegables en móvil */
+.card-top { padding: 1rem 1.25rem; background: #fbfcfa; }
+.card-actions { display: flex; gap: .5rem; margin-bottom: .75rem; }
+.card-actions a {
+  position: relative; z-index: 2; flex: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 .6rem;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  color: var(--accent); font-size: .8125rem; font-weight: 600; text-decoration: none;
+}
+.card-actions a:hover { background: var(--tint); border-color: var(--accent); }
+.filters-toggle { display: none; }
+@media (max-width: 700px) {
+  .filter-heading { flex-wrap: wrap; }
+  .filters-toggle {
+    display: inline-flex; align-items: center; margin-left: auto;
+    padding: 8px 14px; border: 1px solid var(--line); border-radius: 20px;
+    background: var(--mint); color: var(--green); font-size: 12px; font-weight: 700;
+  }
+  .filters:not(.is-open) > :not(.filter-heading) { display: none; }
+  .card-top { padding: .75rem 1rem; }
+}
+
+
+/* Animaciones y transiciones (solo si la persona no pidió reducir movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes flotar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+  @keyframes girar { to { rotate: 360deg; } }
+  @keyframes abrir { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes velo { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Entrada del texto principal */
+  .hero .eyebrow, .hero h1, .hero-copy, .hero-link { animation: subir .6s ease backwards; }
+  .hero h1 { animation-delay: .08s; }
+  .hero-copy { animation-delay: .16s; }
+  .hero-link { animation-delay: .24s; }
+
+  /* Ilustración con movimiento suave */
+  .label-one { animation: flotar 5s ease-in-out infinite; }
+  .label-two { animation: flotar 6s ease-in-out -2s infinite; }
+  .sun { animation: girar 24s linear infinite; }
+
+  /* Las tarjetas aparecen una tras otra */
+  .card { animation: subir .45s ease backwards; }
+  .card:nth-child(3n+2) { animation-delay: .07s; }
+  .card:nth-child(3n+3) { animation-delay: .14s; }
+
+  /* Botones y filtros más vivos */
+  .primary, .secondary, .detail-button, .card-actions a { transition: background .2s, color .2s, border-color .2s, transform .15s; }
+  .primary:active, .secondary:active, .detail-button:active { transform: scale(.97); }
+  .quick-filters button { transition: background .2s, color .2s, border-color .2s; }
+  .school-image { transition: transform .3s ease; }
+  .card:hover .school-image { transform: scale(1.04); }
+
+  /* Ventanas de ficha y explicación */
+  dialog[open] { animation: abrir .25s ease; }
+  dialog[open]::backdrop { animation: velo .25s ease; }
+}
+
+
+/* Textos más legibles y señales de confianza */
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+h1 em { background: linear-gradient(transparent 70%, #f0bf6266 70%); padding: 0 .12em; margin-left: -.12em; }
+.eyebrow, .results-top .eyebrow { font-size: 11px; }
+.brand small { font-size: 10px; }
+.hero-copy { font-size: 17px; line-height: 1.6; max-width: 34em; }
+.hero-link { font-size: 14px; }
+.finder > label { font-size: 15px; }
+.primary { font-size: 14px; }
+.quick-filters button { font-size: 13px; }
+.filters > label { font-size: 13px; }
+select { font-size: 13px; }
+.sidebar-note strong { font-size: 13.5px; }
+.sidebar-note p { font-size: 13px; }
+.results-top p#count { font-size: 14px; }
+.sort-label { font-size: 12px; }
+.badge, .tag { font-size: .8125rem; }
+.catalog-note { font-size: 12.5px; }
+.ranking-note { font-size: 13px; }
+.help-strip p:not(.eyebrow) { font-size: 15px; }
+.secondary { font-size: 13px; }
+.footer-content p, .footer-content > a { font-size: 12.5px; }
+.detail-grid > div { font-size: 14px; }
+.detail-grid strong { font-size: 11px; }
+.sources { font-size: 13px; }
+.source-note { font-size: 12.5px !important; }
+@media (max-width: 700px) { .quick-filters button { font-size: 12px; } .hero-copy { font-size: 16px; } }
+
+.trust { margin-top: 28px; }
+.trust ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.trust li { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.trust-icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--mint); color: var(--green); font-weight: 800; font-size: 16px; }
+.trust strong { display: block; font-size: 15px; margin-bottom: 2px; }
+.trust p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+@media (max-width: 900px) { .trust ul { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .trust { margin-top: 20px; } .trust ul { gap: 8px; } .trust li { padding: 12px 14px; align-items: center; } .trust p { display: none; } .trust-icon { width: 28px; height: 28px; font-size: 14px; } .trust strong { margin: 0; font-size: 14px; } }
+
+
+/* Mapa en la ficha del colegio */
+.mapa { aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #eef3ef; }
+.mapa iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 700px) { .mapa { aspect-ratio: 4 / 3; } }
