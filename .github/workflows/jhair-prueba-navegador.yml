@@ -1,0 +1,58 @@
+name: Jhair - Prueba de navegador (e2e)
+
+on:
+  push:
+    branches:
+      - 'feature/jhair-*'
+      - entrega/colegio-cerca
+    paths:
+      - 'web/**'
+      - 'pruebas/e2e-colegios.cjs'
+      - '.github/workflows/jhair-prueba-navegador.yml'
+  pull_request:
+    branches:
+      - main
+      - dev
+      - entrega/colegio-cerca
+    paths:
+      - 'web/**'
+      - 'pruebas/e2e-colegios.cjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  navegador:
+    name: Abrir la página en Chromium (escritorio y celular)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Iniciar el sitio
+        run: |
+          python3 -m http.server 8080 --directory web > servidor.log 2>&1 &
+          sleep 2
+          curl --fail --silent http://localhost:8080/ > /dev/null
+
+      - name: Ejecutar la prueba de navegador
+        run: node pruebas/e2e-colegios.cjs
+        env:
+          SITIO_URL: http://localhost:8080
+
+      - name: Mostrar el log del servidor si falla
+        if: failure()
+        run: cat servidor.log
